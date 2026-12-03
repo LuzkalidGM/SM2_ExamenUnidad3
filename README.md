@@ -1,8 +1,41 @@
 # GameOn Network
+[![Quality Check](https://github.com/LuzkalidGM/SM2_ExamenUnidad3/actions/workflows/quality-check.yml/badge.svg?branch=main)](https://github.com/LuzkalidGM/SM2_ExamenUnidad3/actions/workflows/quality-check.yml)
 
 Aplicación móvil orientada a deportistas amateur que busca facilitar la búsqueda de instalaciones deportivas, consulta de disponibilidad, coordinación de actividades y gestión de reservas desde un solo lugar.
 
 Proyecto desarrollado para el curso **SI-988 · Soluciones Móviles II** de la Escuela Profesional de Ingeniería de Sistemas de la Universidad Privada de Tacna.
+
+## Examen práctico de la Unidad III
+
+**Tipo de examen:** 1 - Pipeline de calidad en cada cambio.
+
+### Workflow implementado
+
+- `.github/workflows/quality-check.yml`
+- Ejecución automática mediante push y pull request hacia main.
+- Verificación de formato y análisis estático.
+- Ejecución de pruebas y publicación de reportes.
+- Caché del SDK y dependencias.
+- Control de concurrencia y timeout de 15 minutos.
+
+### Cambios realizados
+
+- Corrección de las 125 incidencias del análisis estático.
+- Corrección de las siete pruebas de reservas fallidas.
+- Implementación de tres nuevas pruebas unitarias.
+- Corrección del validador de correo electrónico.
+- Protección de la rama main mediante checks obligatorios.
+- Demostración de bloqueo mediante fix/prueba-rota.
+- Optimización del pipeline e incorporación del badge.
+
+### Principales archivos afectados
+
+- `.github/workflows/quality-check.yml`
+- `gameon_mobile/test/main_test.dart`
+- `gameon_mobile/lib/features/perfil/services/auth_form_validators.dart`
+- `gameon_mobile/test/features/reservas/reservas_list_view_test.dart`
+- Archivos Dart corregidos durante el análisis estático.
+- `README.md`
 
 ---
 
