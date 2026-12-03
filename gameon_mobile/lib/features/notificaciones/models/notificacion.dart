@@ -1,0 +1,51 @@
+class Notificacion {
+  final String id;
+  final int usuarioId;
+  final String titulo;
+  final String mensaje;
+  final String tipo;
+  final int? referenciaId;
+  final DateTime? fecha;
+  final bool leido;
+
+  Notificacion({
+    required this.id,
+    required this.usuarioId,
+    required this.titulo,
+    required this.mensaje,
+    required this.tipo,
+    this.referenciaId,
+    this.fecha,
+    required this.leido,
+  });
+
+  factory Notificacion.fromJson(Map<String, dynamic> data) {
+    final usuarioIdRaw = data['usuario_id'];
+    final usuarioId = usuarioIdRaw is int
+        ? usuarioIdRaw
+        : int.tryParse('${usuarioIdRaw ?? ''}') ?? 0;
+
+    final referenciaIdRaw = data['referencia_id'];
+    final referenciaId = referenciaIdRaw == null
+        ? null
+        : (referenciaIdRaw is int
+              ? referenciaIdRaw
+              : int.tryParse('$referenciaIdRaw'));
+
+    final fechaRaw = data['fecha']?.toString();
+    final fecha = fechaRaw == null
+        ? null
+        : DateTime.tryParse(fechaRaw)?.toLocal();
+
+    return Notificacion(
+      id: data['id'].toString(),
+      usuarioId: usuarioId,
+      titulo: (data['titulo'] ?? '').toString(),
+      mensaje: (data['mensaje'] ?? '').toString(),
+      tipo: (data['tipo'] ?? 'general').toString(),
+      referenciaId: referenciaId,
+      fecha: fecha,
+      leido: data['leido'] == true,
+    );
+  }
+}

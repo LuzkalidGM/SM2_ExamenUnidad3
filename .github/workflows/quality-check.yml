@@ -1,0 +1,48 @@
+name: Quality Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: gameon_mobile
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.4'
+          channel: stable
+          cache: false
+
+      - name: Instalar dependencias
+        run: flutter pub get
+
+      - name: Verificar formato
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analisis estatico
+        run: flutter analyze --fatal-infos --fatal-warnings
+
+      - name: Ejecutar pruebas
+        shell: bash
+        run: |
+          mkdir -p test-results
+          flutter test --reporter expanded 2>&1 | tee test-results/flutter-tests.txt
+
+      - name: Publicar reporte de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pruebas
+          path: gameon_mobile/test-results/
