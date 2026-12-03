@@ -175,3 +175,8 @@ pro_moviles_ii_capicodex/
 ├── .gitignore
 ├── CONTRIBUTING.md
 └── README.md
+
+
+## Calidad continua
+
+El pipeline valida automaticamente los cambios antes de integrarlos a main.
