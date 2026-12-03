@@ -28,7 +28,7 @@ class AuthFormValidators {
 
   static String? contrasena(String? value) {
     if (value == null || value.isEmpty) return 'Ingresa tu contraseña';
-    if (value.length < 6) return 'Mínimo 6 caracteres';
+    if (value.length < 7) return 'Mínimo 6 caracteres';
     return null;
   }
 
